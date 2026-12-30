@@ -4,10 +4,10 @@
 
 <h1 align="center">AppDowngrade · 软件降级</h1>
 
-<p align="center">一款 iOS 应用版本管理工具，支持历史版本查询、对比与降级。</p>
+<p align="center">将 App Store 应用降级到指定版本，或直接安装旧版应用。</p>
 
 <p align="center">
-  <kbd>iOS</kbd> &nbsp; <kbd>SwiftUI</kbd> &nbsp; <kbd>免费开源</kbd> &nbsp; <a href="../LICENSE.txt"><kbd>GPL-3.0</kbd></a>
+  <kbd>iOS 27.0–27.2.1</kbd> &nbsp; <kbd>SwiftUI</kbd> &nbsp; <kbd>免费开源</kbd> &nbsp; <a href="../LICENSE.txt"><kbd>GPL-3.0</kbd></a>
 </p>
 
 <p align="center">
@@ -19,10 +19,10 @@
 
 ## ✨ 功能特性
 
-- **查找本机应用**　支持名称、拼音、首字母和 Bundle ID 搜索。常用应用可以收藏置顶。
-- **查找未装应用**　在 App Store 搜索应用并查看历史版本，支持切换商店地区和查看最近搜索。
-- **按时间找版本**　历史版本按主版本号分组。只记得更新月份？输入 `2026-11` 就能筛出当月记录。
-- **对比新旧版本**　快速定位已安装版本，在确认页核对目标版本、日期和包体大小。
+- **应用降级**　将已安装的应用回退到指定旧版，例如从 `3.2.1` 降到 `3.2.0`。
+- **旧版安装**　从 App Store 搜索未安装的应用，直接选择旧版安装，无需先装最新版。
+- **版本筛选**　按主版本分组，可按版本号或日期筛选，也能一键定位已安装版本。
+- **降级确认**　安装前并排对比当前版本与目标版本，核对日期和包体大小。
 
 <a name="preview"></a>
 
@@ -31,23 +31,19 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-    <img src="images/home-light.png" width="24%" alt="首页，收藏的应用置顶显示">
+    <img src="images/home-light.png" width="32%" alt="首页，查看本机应用及已安装版本">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/versions-dark.png">
-    <img src="images/versions-light.png" width="24%" alt="版本列表，分别标出最新版本和已安装版本">
+    <img src="images/versions-light.png" width="32%" alt="版本列表，分别标出最新版本和已安装版本">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/confirm-dark.png">
-    <img src="images/confirm-light.png" width="24%" alt="确认页，当前版本 3.2.1 与目标版本 3.2.0 并排显示">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/settings-dark.png">
-    <img src="images/settings-light.png" width="24%" alt="设置页，包含应用筛选、关于我们、项目信息和调试与日志">
+    <img src="images/confirm-light.png" width="32%" alt="降级确认，当前版本 3.2.1 与目标版本 3.2.0 并排显示">
   </picture>
 </p>
 
-<p align="center"><sub>应用首页　·　版本列表　·　安装确认　·　设置<br>使用示例数据渲染，支持浅色和深色外观。</sub></p>
+<p align="center"><sub>应用首页　·　版本列表　·　降级确认<br>使用示例数据渲染，支持浅色和深色外观。</sub></p>
 
 <a name="compatibility"></a>
 
@@ -55,7 +51,8 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 系统与设备 | 当前工程的最低部署版本为 **iOS 27.0**。实际支持情况取决于机型和系统构建版本。 |
+| 支持系统 | **iOS 27.0–27.2.1** |
+| 支持设备 | 仅限 **Terminus** 已适配的机型和系统构建版本。 |
 | 商店地区 | 支持自动选择，也可手动选择中国大陆、中国香港、中国台湾、美国或日本。 |
 | 历史版本 | 版本记录来自 iOSdump。能否安装取决于商店地区、账号授权和该版本是否仍可用。 |
 
@@ -77,32 +74,23 @@
 ## ❓ 常见问题
 
 <details>
-<summary><strong>为什么列表里有几个相同的版本号？</strong></summary>
+<summary><strong>首页提示「设备暂未就绪」怎么办？</strong></summary>
 
-开发者可能为同一版本号上传多个构建。「同版本」表示版本号和本机一致，具体构建仍需用版本 ID 区分。长按记录可复制版本 ID 或完整时间。
-
-</details>
-
-<details>
-<summary><strong>「最新」和商店版本为什么不同？</strong></summary>
-
-「最新」指历史版本接口返回的第一条记录。不同地区的上架时间和历史记录的更新时间可能不同。
+这表示设备检查未通过。点「查看原因」可以看到具体错误、设备型号和系统版本，也可以从详情页导出日志。
 
 </details>
 
 <details>
-<summary><strong>能只保存历史版本的 IPA 吗？</strong></summary>
+<summary><strong>为什么找不到想降级的版本？</strong></summary>
 
-目前不支持将历史版本单独保存为本地 IPA 文件。
+先清空版本搜索框，展开对应的主版本分组，再点右上角刷新。如果列表里仍然没有，可能是版本接口尚未收录该版本。
 
 </details>
 
 <details>
-<summary><strong>搜索时会发送哪些信息？日志里有什么？</strong></summary>
+<summary><strong>返回首页后没有进度条，怎么确认降级成功？</strong></summary>
 
-App Store 搜索会向 Apple 发送关键词和商店地区。查询历史版本时会向 iOSdump 发送应用的 App Store ID。本机最多保留 8 条最近搜索，可在搜索页清空。
-
-导出的日志包含历史记录、设备型号和系统版本。公开分享前请检查内容，移除个人信息。
+首页不显示安装进度。等系统完成安装后，在「本机应用」列表下拉刷新，查看应用右侧的版本号是否已变为目标版本。
 
 </details>
 
@@ -110,13 +98,11 @@ App Store 搜索会向 Apple 发送关键词和商店地区。查询历史版本
 
 ## 💬 交流反馈
 
-| 渠道 | 入口 |
-| --- | --- |
-| Telegram 频道 | [为爱发电](https://t.me/fadianios) |
-| QQ 群聊 | 设置 → 关于我们 → 加入群聊 |
-| GitHub Issues | [反馈问题或提出建议](https://github.com/DengBaiKJ/AppDowngrade/issues) |
+[Telegram 频道 · 为爱发电](https://t.me/fadianios)　·　[GitHub Issues · 反馈问题](https://github.com/DengBaiKJ/AppDowngrade/issues)
 
-反馈时请写明**机型、iOS 版本、AppDowngrade 版本、目标应用和复现步骤**。在「设置 → 调试与日志」中可以搜索并复制相关片段，也可以导出日志文件。
+反馈时请写明**机型、iOS 版本、AppDowngrade 版本、目标应用和复现步骤**。
+
+可在「设置 → 调试与日志」中复制相关片段或导出日志。完整日志包含设备型号、系统版本和历史记录，公开分享前请移除个人信息。
 
 ## ❤️ 特别鸣谢
 
