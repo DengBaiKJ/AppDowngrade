@@ -4,7 +4,10 @@
 
 <h1 align="center">AppDowngrade · 软件降级</h1>
 
-<p align="center">将 App Store 应用降级到指定版本，或直接安装旧版应用。</p>
+<p align="center">
+  将 App Store 应用降级到指定版本，或直接安装旧版应用。<br>
+  <sub>本软件完全由 <strong>DeepSeek</strong> 驱动。</sub>
+</p>
 
 <p align="center">
   <kbd>iOS 27.0–27.2.1</kbd> &nbsp; <kbd>SwiftUI</kbd> &nbsp; <kbd>免费开源</kbd> &nbsp; <a href="../LICENSE.txt"><kbd>GPL-3.0</kbd></a>
@@ -57,13 +60,11 @@
 | 历史版本 | 版本记录来自 iOSdump。能否安装取决于商店地区、账号授权和该版本是否仍可用。 |
 
 > [!WARNING]
-> **请先备份重要数据。** 降级会覆盖当前版本，旧版应用可能无法读取新版保存的数据。
->
-> 有用户反馈整机无响应，需要手动强制重启。原因尚未确认。
+> **请先备份重要数据**。如因使用本软件造成不可挽回的损失，由用户自行承担。
 
 ## 📝 更新日志
 
-**1.19** · 构建 135
+**1.0.1** · 构建 136
 
 - 选中目标版本后直接打开确认页，省去中间的「安装」菜单。弹窗高度随内容调整。
 - 同一版本号有多个构建时，列表会显示各自的版本 ID，方便区分。
@@ -107,7 +108,6 @@
 ## ❤️ 特别鸣谢
 
 - **[iOSdump](https://t.me/iosdumpzzz)** 提供应用历史版本数据。
-- **DeepSeek** 提供技术支持。
 - 感谢 **Terminus** 项目的开发者和贡献者，感谢每一位参与测试、反馈问题的用户。
 
 项目采用 [GNU GPL v3](../LICENSE.txt) 许可证。上游项目的[贡献者署名](../readme.md#credits)和[许可例外](../readme.md#license)见原始说明。
